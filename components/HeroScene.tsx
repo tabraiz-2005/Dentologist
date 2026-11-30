@@ -1,15 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Mesh, Material, Vector3, CatmullRomCurve3 } from "three";
+import type { Material, Mesh, Object3D } from "three";
 
 /**
- * Hero 3D object: a floating dark "practice board" with glowing lavender traces.
- * Light pulses (new patients) travel along the traces into a glossy crown at the centre,
- * while soft filaments arc around it like a living network.
+ * Hero 3D object: a pearlescent molar (crown + two roots) floating in space,
+ * circled by thin orbit rings. Each ring carries a node labelled with a service,
+ * the system that keeps a practice growing.
  */
+const LABELS = [
+  { text: "Dental SEO", ring: 0, offset: 0.0 },
+  { text: "Google Ads", ring: 1, offset: 0.35 },
+  { text: "★★★★★ Reviews", ring: 2, offset: 0.62 },
+  { text: "AI patient chat", ring: 0, offset: 0.5 },
+  { text: "Websites", ring: 1, offset: 0.85 },
+];
+
 export default function HeroScene({ className = "" }: { className?: string }) {
   const host = useRef<HTMLDivElement>(null);
+  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -19,7 +28,6 @@ export default function HeroScene({ className = "" }: { className?: string }) {
     (async () => {
       const THREE = await import("three");
       const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
-      const { RoundedBoxGeometry } = await import("three/addons/geometries/RoundedBoxGeometry.js");
       const { mergeVertices } = await import("three/addons/utils/BufferGeometryUtils.js");
       const { crownGeometry } = await import("@/lib/toothGeometry");
       const el = host.current;
@@ -34,127 +42,124 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMappingExposure = 0.92;
-      el.appendChild(renderer.domElement);
+      renderer.domElement.style.display = "block";
+      el.prepend(renderer.domElement);
 
       const scene = new THREE.Scene();
       const pmrem = new THREE.PMREMGenerator(renderer);
       const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environment = env;
 
-      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-      const key = new THREE.DirectionalLight(0xffffff, 1.4);
-      key.position.set(3, 6, 2);
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+      camera.position.set(0, 0.6, 9.2);
+      camera.lookAt(0, 0, 0);
+
+      const key = new THREE.DirectionalLight(0xffffff, 1.3);
+      key.position.set(2, 4, 5);
       scene.add(key);
-      const irisLight = new THREE.PointLight(0x9e85f4, 14, 8);
-      irisLight.position.set(0, 1.6, 0);
-      scene.add(irisLight);
+      const rim = new THREE.PointLight(0x8b6cf0, 30, 10);
+      rim.position.set(-2.5, 1.5, -2);
+      scene.add(rim);
+      const rim2 = new THREE.PointLight(0xe3a6f2, 16, 10);
+      rim2.position.set(2.8, -1.5, -1.5);
+      scene.add(rim2);
 
-      const IRIS = 0x9e85f4;
-      const board = new THREE.Group();
-      scene.add(board);
-
-      // ---------- Board ----------
-      const slabMat = new THREE.MeshPhysicalMaterial({ color: 0x111115, metalness: 0.55, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 });
-      const slab = new THREE.Mesh(new RoundedBoxGeometry(3.6, 0.3, 3.6, 6, 0.14), slabMat);
-      board.add(slab);
-      const inset = new THREE.Mesh(
-        new RoundedBoxGeometry(2.75, 0.04, 2.75, 4, 0.06),
-        new THREE.MeshPhysicalMaterial({ color: 0x1a1a22, metalness: 0.3, roughness: 0.2, clearcoat: 1 })
-      );
-      inset.position.y = 0.16;
-      board.add(inset);
-
-      // Edge contact dots (soft LEDs)
-      const dotGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.02, 12);
-      const dotMat = new THREE.MeshStandardMaterial({ color: 0xbca9f8, emissive: IRIS, emissiveIntensity: 0.9, metalness: 0.4, roughness: 0.3 });
-      for (let side = 0; side < 4; side++) {
-        for (let i = 0; i < 13; i++) {
-          const t = -1.5 + (i / 12) * 3;
-          const d = new THREE.Mesh(dotGeo, dotMat);
-          const edge = 1.68;
-          if (side === 0) d.position.set(t, 0.155, edge);
-          if (side === 1) d.position.set(t, 0.155, -edge);
-          if (side === 2) d.position.set(edge, 0.155, t);
-          if (side === 3) d.position.set(-edge, 0.155, t);
-          board.add(d);
-        }
-      }
-
-      // ---------- Traces with travelling pulses ----------
-      const traceMat = new THREE.MeshStandardMaterial({ color: 0x8b6cf0, emissive: IRIS, emissiveIntensity: 0.7, metalness: 0.2, roughness: 0.4 });
-      const pulseMat = new THREE.MeshBasicMaterial({ color: 0xf1ebff });
-      const pulseGeo = new THREE.SphereGeometry(0.035, 12, 12);
-      const traces: { curve: CatmullRomCurve3; pulse: Mesh; speed: number; offset: number }[] = [];
-      const y = 0.185;
-      for (let i = 0; i < 18; i++) {
-        const side = i % 4;
-        const t = (Math.random() - 0.5) * 2.4;
-        const start = side === 0 ? [t, 1.3] : side === 1 ? [t, -1.3] : side === 2 ? [1.3, t] : [-1.3, t];
-        const ang = Math.random() * Math.PI * 2;
-        const end = [Math.cos(ang) * 0.55, Math.sin(ang) * 0.55];
-        // Manhattan-style route: go straight in, then turn toward the centre
-        const mid = side < 2 ? [start[0], (start[1] + end[1]) / 2] : [(start[0] + end[0]) / 2, start[1]];
-        const mid2 = side < 2 ? [end[0], mid[1]] : [mid[0], end[1]];
-        const pts = [start, mid, mid2, end].map(([x, z]) => new THREE.Vector3(x, y, z));
-        const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.05);
-        board.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.009, 6, false), traceMat));
-        const pulse = new THREE.Mesh(pulseGeo, pulseMat);
-        board.add(pulse);
-        traces.push({ curve, pulse, speed: 0.12 + Math.random() * 0.14, offset: Math.random() });
-      }
-
-      // ---------- Crown at the centre ----------
-      const enamel = new THREE.MeshPhysicalMaterial({
-        color: 0xf8f6f1, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.05, sheen: 0.5, sheenColor: new THREE.Color(0xffffff),
+      // ---------- Pearlescent molar ----------
+      const pearl = new THREE.MeshPhysicalMaterial({
+        color: 0xf6f3ff,
+        roughness: 0.16,
+        metalness: 0,
+        clearcoat: 1,
+        clearcoatRoughness: 0.06,
+        iridescence: 0.8,
+        iridescenceIOR: 1.35,
+        iridescenceThicknessRange: [180, 520],
+        sheen: 0.9,
+        sheenColor: new THREE.Color(0xd9cefb),
       });
-      const crown = new THREE.Mesh(crownGeometry(THREE, mergeVertices), enamel);
-      crown.scale.setScalar(1.15);
-      crown.position.y = 0.18;
-      board.add(crown);
 
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(0.7, 0.012, 16, 128),
-        new THREE.MeshBasicMaterial({ color: 0xbca9f8, transparent: true, opacity: 0.85 })
+      const tooth = new THREE.Group();
+      const crown = new THREE.Mesh(crownGeometry(THREE, mergeVertices, 0.9), pearl);
+      tooth.add(crown);
+      // Two tapered roots, slightly splayed
+      const rootGeo = new THREE.LatheGeometry(
+        [[0, -1.25], [0.05, -1.22], [0.11, -1.0], [0.17, -0.55], [0.22, -0.15], [0.25, 0.12]].map(([x, y]) => new THREE.Vector2(x, y)),
+        48
       );
-      ring.rotation.x = Math.PI / 2;
-      ring.position.y = 0.19;
-      board.add(ring);
-
-      // ---------- Data arcs over the crown (with travelling sparks) ----------
-      const arcMat = new THREE.MeshStandardMaterial({
-        color: 0xbca9f8, emissive: IRIS, emissiveIntensity: 1, transparent: true, opacity: 0.8, roughness: 0.4,
-      });
-      const sparkGeo = new THREE.SphereGeometry(0.028, 10, 10);
-      const sparkMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      for (let i = 0; i < 7; i++) {
-        const a = (i / 7) * Math.PI * 2 + Math.random() * 0.4;
-        const span = 1.9 + Math.random() * 0.9;
-        const r0 = 1.05 + Math.random() * 0.25;
-        const p0 = new THREE.Vector3(Math.cos(a) * r0, 0.19, Math.sin(a) * r0);
-        const p3 = new THREE.Vector3(Math.cos(a + span) * r0, 0.19, Math.sin(a + span) * r0);
-        const h = 1.25 + Math.random() * 0.55;
-        const mid = p0.clone().add(p3).multiplyScalar(0.5);
-        const p1 = p0.clone().lerp(mid, 0.35).setY(h);
-        const p2 = p3.clone().lerp(mid, 0.35).setY(h);
-        const curve = new THREE.CatmullRomCurve3([p0, p1, p2, p3]);
-        board.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.006, 6, false), arcMat));
-        const spark = new THREE.Mesh(sparkGeo, sparkMat);
-        board.add(spark);
-        traces.push({ curve, pulse: spark, speed: 0.09 + Math.random() * 0.08, offset: Math.random() });
+      for (const side of [-1, 1]) {
+        const r = new THREE.Mesh(rootGeo, pearl);
+        r.position.set(side * 0.21, 0.05, 0);
+        r.rotation.z = side * 0.16;
+        tooth.add(r);
       }
+      tooth.scale.setScalar(1.55);
+      tooth.position.y = 0.25;
+      scene.add(tooth);
+
+      // Soft glow disc behind the tooth
+      const glowTex = (() => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 256;
+        const g = c.getContext("2d")!;
+        const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+        grd.addColorStop(0, "rgba(158,133,244,0.55)");
+        grd.addColorStop(0.5, "rgba(188,169,248,0.18)");
+        grd.addColorStop(1, "rgba(188,169,248,0)");
+        g.fillStyle = grd;
+        g.fillRect(0, 0, 256, 256);
+        return new THREE.CanvasTexture(c);
+      })();
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, depthWrite: false, transparent: true }));
+      glow.scale.set(6, 6, 1);
+      glow.position.set(0, 0.1, -1.5);
+      scene.add(glow);
+
+      // ---------- Orbit rings with service nodes ----------
+      const rings = [
+        { r: 1.75, tilt: [1.2, 0.0, 0.25], speed: 0.16 },
+        { r: 2.1, tilt: [1.3, 0.0, -0.45], speed: -0.11 },
+        { r: 2.45, tilt: [0.95, 0.0, 0.6], speed: 0.08 },
+      ].map((cfg) => {
+        const pivot = new THREE.Group();
+        pivot.rotation.set(cfg.tilt[0], cfg.tilt[1], cfg.tilt[2]);
+        const line = new THREE.Mesh(
+          new THREE.TorusGeometry(cfg.r, 0.006, 8, 220),
+          new THREE.MeshBasicMaterial({ color: 0x8b6cf0, transparent: true, opacity: 0.35 })
+        );
+        pivot.add(line);
+        scene.add(pivot);
+        return { ...cfg, pivot };
+      });
+
+      const nodeGeo = new THREE.SphereGeometry(1, 20, 20);
+      const nodeMat = new THREE.MeshPhysicalMaterial({ color: 0x8b6cf0, emissive: 0x8b6cf0, emissiveIntensity: 0.5, roughness: 0.2, clearcoat: 1 });
+      const nodes: { obj: Object3D; ring: number; offset: number }[] = LABELS.map((l) => {
+        const m = new THREE.Mesh(nodeGeo, nodeMat);
+        m.scale.setScalar(0.06);
+        rings[l.ring].pivot.add(m);
+        return { obj: m, ring: l.ring, offset: l.offset };
+      });
+      // Small unlabelled sparks for texture
+      const sparkMat = new THREE.MeshBasicMaterial({ color: 0xbca9f8 });
+      const sparks = Array.from({ length: 9 }, (_, i) => {
+        const m = new THREE.Mesh(nodeGeo, sparkMat);
+        m.scale.setScalar(0.025);
+        rings[i % 3].pivot.add(m);
+        return { obj: m, ring: i % 3, offset: Math.random() };
+      });
 
       // Floating particles
-      const N = 90;
+      const N = 70;
       const pos = new Float32Array(N * 3);
-      for (let i = 0; i < N; i++) pos.set([(Math.random() - 0.5) * 6, Math.random() * 3 - 0.5, (Math.random() - 0.5) * 6], i * 3);
+      for (let i = 0; i < N; i++) pos.set([(Math.random() - 0.5) * 7, (Math.random() - 0.5) * 5, (Math.random() - 0.5) * 4], i * 3);
       const pGeo = new THREE.BufferGeometry();
       pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x9e85f4, size: 0.03, transparent: true, opacity: 0.7, depthWrite: false }));
+      const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x9e85f4, size: 0.03, transparent: true, opacity: 0.6, depthWrite: false }));
       scene.add(particles);
 
-      // ---------- Interaction / sizing ----------
+      // ---------- Interaction & sizing ----------
       const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
       const onMove = (e: PointerEvent) => {
         mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
@@ -162,10 +167,14 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       };
       window.addEventListener("pointermove", onMove, { passive: true });
 
+      let w = 1, h = 1;
       const resize = () => {
-        const w = el.clientWidth, h = el.clientHeight;
+        w = el.clientWidth;
+        h = el.clientHeight;
         renderer.setSize(w, h);
         camera.aspect = w / h;
+        // keep the whole orbit system in frame on narrow screens
+        camera.position.z = w / h < 0.9 ? 12 : 9.2;
         camera.updateProjectionMatrix();
       };
       resize();
@@ -175,8 +184,9 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
       io.observe(el);
 
+      const v = new THREE.Vector3();
+      const toothWorld = new THREE.Vector3(0, 0.25, 0);
       const start = performance.now();
-      const tmp: Vector3 = new THREE.Vector3();
       let raf = 0;
       const tick = () => {
         raf = requestAnimationFrame(tick);
@@ -185,23 +195,39 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         mouse.x += (mouse.tx - mouse.x) * 0.05;
         mouse.y += (mouse.ty - mouse.y) * 0.05;
 
-        board.rotation.y = -0.6 + Math.sin(t * 0.15) * 0.35 + mouse.x * 0.25;
-        board.rotation.x = mouse.y * 0.06;
-        board.position.y = Math.sin(t * 0.8) * 0.06;
+        tooth.rotation.y = t * 0.35 + mouse.x * 0.4;
+        tooth.rotation.x = Math.sin(t * 0.5) * 0.08 + mouse.y * 0.15;
+        tooth.rotation.z = Math.sin(t * 0.35) * 0.06;
+        tooth.position.y = 0.25 + Math.sin(t * 0.9) * 0.08;
         particles.rotation.y = t * 0.03;
-        ring.scale.setScalar(1 + Math.sin(t * 2) * 0.04);
-        irisLight.intensity = 12 + Math.sin(t * 1.5) * 4;
 
-        for (const tr of traces) {
-          const u = (t * tr.speed + tr.offset) % 1;
-          tr.curve.getPointAt(u, tmp);
-          tr.pulse.position.copy(tmp);
-          tr.pulse.scale.setScalar(u > 0.92 ? (1 - u) / 0.08 : 1);
-        }
+        const place = (n: { obj: Object3D; ring: number; offset: number }) => {
+          const ring = rings[n.ring];
+          const a = (n.offset + t * ring.speed) * Math.PI * 2;
+          n.obj.position.set(Math.cos(a) * ring.r, Math.sin(a) * ring.r, 0);
+        };
+        nodes.forEach(place);
+        sparks.forEach(place);
+        rings.forEach((r, i) => (r.pivot.rotation.y = mouse.x * 0.15 * (i + 1) * 0.5));
 
-        camera.position.set(0, 4.8, 8.9);
-        camera.lookAt(0, 0.45, 0);
         renderer.render(scene, camera);
+
+        // Project labels onto the HTML overlay
+        const camDistTooth = camera.position.distanceTo(toothWorld);
+        nodes.forEach((n, i) => {
+          const label = labelRefs.current[i];
+          if (!label) return;
+          n.obj.getWorldPosition(v);
+          const behind = camera.position.distanceTo(v) > camDistTooth;
+          v.project(camera);
+          const x = (v.x * 0.5 + 0.5) * w;
+          const y = (-v.y * 0.5 + 0.5) * h;
+          const lx = Math.max(6, Math.min(x + 14, w - label.offsetWidth - 6));
+          const ly = Math.max(6, Math.min(y - 14, h - label.offsetHeight - 6));
+          label.style.transform = `translate(${lx}px, ${ly}px) scale(${behind ? 0.9 : 1})`;
+          label.style.opacity = behind ? "0.35" : "1";
+          label.style.zIndex = behind ? "0" : "2";
+        });
       };
       tick();
 
@@ -216,6 +242,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
           const mat = m.material as Material | Material[] | undefined;
           (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((x) => x.dispose());
         });
+        glowTex.dispose();
         env.dispose();
         pmrem.dispose();
         renderer.dispose();
@@ -230,7 +257,30 @@ export default function HeroScene({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <div ref={host} className={`relative ${className}`} aria-hidden="true">
+    <div ref={host} className={`relative overflow-hidden ${className}`} aria-hidden="true">
+      {/* service labels positioned by the 3D scene */}
+      {LABELS.map((l, i) => (
+        <span
+          key={l.text}
+          ref={(n) => {
+            labelRefs.current[i] = n;
+          }}
+          className="pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-full border border-white/70 bg-white/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink shadow-soft backdrop-blur-md transition-opacity duration-300"
+          style={{ transform: "translate(-999px,-999px)" }}
+        >
+          {l.text}
+        </span>
+      ))}
+
+      {/* floating notification card */}
+      <div className="glass absolute bottom-[8%] left-[4%] z-10 hidden !rounded-2xl !p-4 sm:block">
+        <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/60">
+          <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-400" /> New patient · 11:42 PM
+        </p>
+        <p className="mt-1.5 text-[15px] tracking-[-0.01em]">Implant consult booked</p>
+        <p className="text-[12px] text-ink/50">Captured by AI chat after hours</p>
+      </div>
+
       {failed && <div className="absolute inset-0 m-auto h-64 w-64 rounded-full bg-gradient-to-br from-iris-200 to-iris-500 opacity-60 blur-2xl" />}
     </div>
   );

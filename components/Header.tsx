@@ -74,7 +74,7 @@ export default function Header() {
           scrolled ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-8 opacity-0"
         }`}
       >
-        <div className="flex items-center justify-between gap-4 rounded-full bg-[#2A2A2F]/90 py-2 pl-6 pr-2 shadow-float backdrop-blur-xl">
+        <div className="flex items-center justify-between gap-4 rounded-full bg-[#2A2A2F]/90 py-2 pl-5 pr-2 sm:pl-6 shadow-float backdrop-blur-xl">
           <Link href="/" className="shrink-0"><Logo light /></Link>
           <nav aria-label="Main (compact)" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
@@ -90,7 +90,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/free-audit" className="btn-light px-6 py-3.5">Free audit</Link>
+            <Link href="/free-audit" className="btn-light whitespace-nowrap px-4 py-3 text-[11px] sm:px-6 sm:py-3.5 sm:text-[13px]">Free audit</Link>
             <button className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white lg:hidden" onClick={() => setOpen((v) => !v)} aria-label="Open menu" aria-expanded={open}>
               <Icon name={open ? "close" : "menu"} className="h-5 w-5" />
             </button>
