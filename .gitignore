@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env.local
+*.log
+data/leads.json
+backend/.venv
+backend/__pycache__
+.DS_Store
+next-env.d.ts
