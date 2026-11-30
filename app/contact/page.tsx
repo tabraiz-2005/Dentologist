@@ -20,11 +20,11 @@ export default function ContactPage() {
             { icon: "send", label: "Email", value: site.email, href: `mailto:${site.email}` },
             { icon: "pin", label: "Headquarters", value: `${site.address.locality}, ${site.address.region} · Serving all 50 states` },
           ].map((c) => (
-            <div key={c.label} className="card flex items-center gap-5">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-mint-50 text-mint-600"><Icon name={c.icon} /></span>
+            <div key={c.label} className="card flex items-center gap-5 !p-7">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-ink"><Icon name={c.icon} /></span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink/50">{c.label}</p>
-                {c.href ? <a href={c.href} className="text-lg font-semibold hover:text-mint-600">{c.value}</a> : <p className="text-lg font-semibold">{c.value}</p>}
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink/50">{c.label}</p>
+                {c.href ? <a href={c.href} className="text-lg hover:text-iris">{c.value}</a> : <p className="text-lg">{c.value}</p>}
               </div>
             </div>
           ))}

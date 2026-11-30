@@ -109,10 +109,10 @@ export default function ImplantStory() {
       const key = new THREE.DirectionalLight(0xffffff, 1.6);
       key.position.set(3, 5, 4);
       scene.add(key);
-      const rim = new THREE.PointLight(0x3fd0b0, 18, 12);
+      const rim = new THREE.PointLight(0x9e85f4, 22, 12);
       rim.position.set(-3, 1.5, -2.5);
       scene.add(rim);
-      const fill = new THREE.PointLight(0xe6b566, 6, 10);
+      const fill = new THREE.PointLight(0xe3a6f2, 8, 10);
       fill.position.set(3, -1, 3);
       scene.add(fill);
 
@@ -121,16 +121,16 @@ export default function ImplantStory() {
 
       // ---------- Materials ----------
       const titanium = new THREE.MeshStandardMaterial({ color: 0xc3ccd6, metalness: 1, roughness: 0.26 });
-      const anodized = new THREE.MeshStandardMaterial({ color: 0xd9b77e, metalness: 1, roughness: 0.22 });
+      const anodized = new THREE.MeshStandardMaterial({ color: 0xb9a6f8, metalness: 1, roughness: 0.2 });
       const enamel = new THREE.MeshPhysicalMaterial({
         color: 0xf7f4ec, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.06, sheen: 0.5, sheenColor: new THREE.Color(0xffffff),
       });
       const natural = new THREE.MeshPhysicalMaterial({ color: 0xf1ead9, roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.1 });
       const rootMat = new THREE.MeshStandardMaterial({ color: 0xe8d8b8, roughness: 0.55 });
       const gumMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe07f8c, roughness: 0.42, clearcoat: 0.6, transparent: true, opacity: 0.5, depthWrite: false,
+        color: 0xeba3b4, roughness: 0.35, clearcoat: 0.8, transparent: true, opacity: 0.55, depthWrite: false,
       });
-      const boneMat = new THREE.MeshStandardMaterial({ color: 0xeadfcb, roughness: 0.9, transparent: true, opacity: 0.22, depthWrite: false });
+      const boneMat = new THREE.MeshStandardMaterial({ color: 0xd9cefb, roughness: 0.9, transparent: true, opacity: 0.28, depthWrite: false });
 
       // ---------- Geometry builders ----------
       const crownGeometry = (squash = 0.86) => {
@@ -224,7 +224,7 @@ export default function ImplantStory() {
       root.add(crown);
 
       // ---------- Success glow ring ----------
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0x3fd0b0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x8b6cf0, transparent: true, opacity: 0, depthWrite: false });
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.012, 16, 128), ringMat);
       ring.rotation.x = Math.PI / 2;
       ring.position.y = 0.02;
@@ -240,7 +240,7 @@ export default function ImplantStory() {
         sp.set([Math.cos(a) * r, Math.random() * 2.2 - 0.2, Math.sin(a) * r], i * 3);
       }
       sparkGeo.setAttribute("position", new THREE.BufferAttribute(sp, 3));
-      const sparkMat = new THREE.PointsMaterial({ color: 0x7fe3cc, size: 0.035, transparent: true, opacity: 0, depthWrite: false });
+      const sparkMat = new THREE.PointsMaterial({ color: 0x8b6cf0, size: 0.04, transparent: true, opacity: 0, depthWrite: false });
       const sparks = new THREE.Points(sparkGeo, sparkMat);
       root.add(sparks);
 
@@ -304,7 +304,7 @@ export default function ImplantStory() {
         ring.scale.setScalar(1 + s4 * 0.15 + Math.sin(t * 2) * 0.02);
         sparkMat.opacity = s4 * 0.9;
         sparks.rotation.y = t * 0.15;
-        gumMat.opacity = lerp(0.5, 0.82, s4);
+        gumMat.opacity = lerp(0.55, 0.8, s4);
 
         // Camera: orbit with scroll, parallax with the mouse
         const dist = camera.userData.dist as number;
@@ -342,65 +342,65 @@ export default function ImplantStory() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-[420vh] bg-ink text-white" aria-labelledby="implant-heading">
+    <section id="how" ref={sectionRef} className="relative h-[420vh]" aria-labelledby="implant-heading">
       <div className="sticky top-0 h-screen overflow-hidden">
-        {/* backdrop */}
-        <div className="grain absolute inset-0 opacity-50" />
-        <div className="absolute left-1/2 top-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mint-400/10 blur-3xl lg:left-[62%]" />
+        <div className="absolute left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-iris-200/50 blur-[110px] lg:left-[64%]" />
+        <div className="absolute left-[70%] top-[30%] h-64 w-64 rounded-full bg-orchid/25 blur-[90px]" />
 
         {/* 3D canvas */}
-        <div ref={hostRef} className="absolute inset-x-0 top-0 h-[58%] lg:inset-y-0 lg:left-[30%] lg:right-0 lg:h-full" aria-hidden="true" />
+        <div ref={hostRef} className="absolute inset-x-0 top-0 h-[56%] lg:inset-y-0 lg:left-[34%] lg:right-0 lg:h-full" aria-hidden="true" />
         {!webgl && (
-          <div className="absolute inset-x-0 top-0 grid h-[58%] place-items-center text-8xl lg:left-[30%] lg:h-full" aria-hidden="true">🦷</div>
+          <div className="absolute inset-x-0 top-0 grid h-[56%] place-items-center text-8xl lg:left-[34%] lg:h-full" aria-hidden="true">🦷</div>
         )}
 
         {/* copy */}
-        <div className="container-x relative flex h-full flex-col justify-end pb-10 lg:justify-center lg:pb-0">
-          <div className="max-w-md rounded-3xl bg-ink/70 p-6 backdrop-blur-md lg:bg-transparent lg:p-0 lg:backdrop-blur-0">
-            <p className="eyebrow text-mint-300">The Dentologist method</p>
-            <h2 id="implant-heading" className="mt-4 text-4xl leading-[1.02] sm:text-5xl">
-              Growth, built like <em className="text-mint-300">an implant.</em>
+        <div className="container-x relative flex h-full flex-col justify-end pb-8 lg:justify-center lg:pb-0">
+          <div className="max-w-[30rem] rounded-[28px] bg-pearl/85 p-6 backdrop-blur-md lg:bg-transparent lg:p-0 lg:backdrop-blur-0">
+            <p className="eyebrow">How it works</p>
+            <h2 id="implant-heading" className="display mt-6 text-[44px] sm:text-6xl lg:text-[76px]">
+              Growth, built like an <span className="text-iris">implant.</span>
             </h2>
 
-            <div className="relative mt-8 min-h-[9.5rem] sm:min-h-[8.5rem]">
+            <div className="relative mt-10 min-h-[10rem] sm:min-h-[9rem]">
               {steps.map((s, i) => (
                 <div
                   key={s.k}
                   className={`absolute inset-0 transition-all duration-500 ${i === step ? "translate-y-0 opacity-100" : i < step ? "-translate-y-4 opacity-0" : "translate-y-4 opacity-0"}`}
                   aria-hidden={i !== step}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
-                    0{i + 1} · {s.k}
-                  </p>
-                  <p className="mt-2 font-display text-2xl text-mint-300">{s.service}</p>
-                  <p className="mt-3 leading-relaxed text-white/70">{s.body}</p>
+                  <div className="flex items-center gap-4">
+                    <span className="font-mono text-sm text-iris">0{i + 1}</span>
+                    <p className="text-2xl tracking-[-0.03em] sm:text-[28px]">{s.k}</p>
+                  </div>
+                  <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white">
+                    <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-iris-300" /> {s.service}
+                  </span>
+                  <p className="mt-4 text-[17px] leading-relaxed text-muted">{s.body}</p>
                 </div>
               ))}
             </div>
 
             <ol className="mt-6 hidden gap-2 sm:flex" aria-label="Progress">
               {steps.map((s, i) => (
-                <li key={s.k} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? "bg-mint-400" : "bg-white/15"}`} />
+                <li key={s.k} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${i <= step ? "bg-iris" : "bg-ink/10"}`} />
               ))}
             </ol>
 
             <Link
               href="/free-audit"
-              className={`btn-mint mt-8 transition-all duration-500 ${step === steps.length - 1 ? "opacity-100" : "pointer-events-none opacity-0"}`}
+              className={`btn-dark mt-8 transition-all duration-500 ${step === steps.length - 1 ? "opacity-100" : "pointer-events-none opacity-0"}`}
               tabIndex={step === steps.length - 1 ? 0 : -1}
             >
-              Build my growth system
+              Build my growth system →
             </Link>
           </div>
         </div>
 
         {/* vertical scroll meter */}
-        <div className="absolute right-6 top-1/2 hidden h-40 w-px -translate-y-1/2 bg-white/15 lg:block" aria-hidden="true">
-          <div ref={barRef} className="h-full w-full origin-top scale-y-0 bg-mint-400" />
+        <div className="absolute right-8 top-1/2 hidden h-40 w-px -translate-y-1/2 bg-ink/10 lg:block" aria-hidden="true">
+          <div ref={barRef} className="h-full w-full origin-top scale-y-0 bg-iris" />
         </div>
-        <p className="absolute right-6 top-28 hidden text-[11px] uppercase tracking-[0.25em] text-white/40 lg:block">
-          Scroll to build
-        </p>
+        <p className="absolute right-8 top-[calc(50%+6.5rem)] hidden font-mono text-[11px] uppercase tracking-[0.2em] text-ink/40 lg:block">Scroll</p>
       </div>
     </section>
   );

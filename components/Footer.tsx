@@ -6,19 +6,16 @@ import { Logo } from "./ui";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink-900 text-white/70">
-      <div className="container-x grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="relative border-t border-ink/[0.06]">
+      <div className="container-x grid gap-14 py-20 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <Logo light />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            The growth partner for dental practices across the United States. Dental-only, month-to-month, and measured on booked patients.
+          <Logo />
+          <p className="mt-6 max-w-xs text-[16px] leading-relaxed text-muted">
+            The dental-only growth agency. Measured on booked patients, never on vanity metrics.
           </p>
-          <div className="mt-6 space-y-1 text-sm">
-            <a href={`mailto:${site.email}`} className="block hover:text-white">{site.email}</a>
-            <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="block hover:text-white">{site.phone}</a>
-          </div>
+          <a href={`mailto:${site.email}`} className="mt-8 block font-mono text-sm text-ink hover:text-iris">{site.email}</a>
+          <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="mt-1 block font-mono text-sm text-ink/60 hover:text-iris">{site.phone}</a>
         </div>
-
         <FooterCol title="Services" links={services.map((s) => ({ label: s.name, href: `/services/${s.slug}` }))} />
         <FooterCol title="Markets" links={locations.slice(0, 6).map((l) => ({ label: `${l.city}, ${l.state}`, href: `/locations/${l.slug}` }))} />
         <FooterCol
@@ -26,6 +23,7 @@ export default function Footer() {
           links={[
             { label: "About", href: "/about" },
             { label: "Pricing", href: "/pricing" },
+            { label: "Locations", href: "/locations" },
             { label: "Free audit", href: "/free-audit" },
             { label: "Contact", href: "/contact" },
             { label: "Privacy", href: "/privacy" },
@@ -33,10 +31,15 @@ export default function Footer() {
           ]}
         />
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col justify-between gap-3 py-6 text-xs text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
-          <p>Dental marketing for practices in all 50 states · Headquartered in Silicon Valley</p>
+      <div className="container-x">
+        <p className="select-none pb-6 text-center text-[19vw] font-light leading-[0.8] tracking-[-0.08em] text-ink/[0.045] lg:text-[16rem]" aria-hidden="true">
+          Dentologist
+        </p>
+      </div>
+      <div className="border-t border-ink/[0.06]">
+        <div className="container-x flex flex-col justify-between gap-3 py-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/50 sm:flex-row">
+          <p>© {new Date().getFullYear()} {site.legalName}</p>
+          <p>Dental-only · All 50 states · Silicon Valley</p>
         </div>
       </div>
     </footer>
@@ -46,11 +49,11 @@ export default function Footer() {
 function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div>
-      <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white">{title}</h3>
-      <ul className="mt-5 space-y-3 text-sm">
+      <h3 className="font-mono text-[12px] uppercase tracking-[0.14em] text-ink/50">{title}</h3>
+      <ul className="mt-6 space-y-3 text-[16px]">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="transition hover:text-mint-300">{l.label}</Link>
+            <Link href={l.href} className="text-ink/80 transition hover:text-iris">{l.label}</Link>
           </li>
         ))}
       </ul>

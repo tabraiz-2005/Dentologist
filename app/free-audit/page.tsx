@@ -1,5 +1,5 @@
 import LeadForm from "@/components/LeadForm";
-import { Icon } from "@/components/ui";
+import Constellation from "@/components/Constellation";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -10,38 +10,38 @@ export const metadata = pageMeta({
 });
 
 const includes = [
-  "Where you rank on Google Maps across your neighborhood",
-  "Your top 3 local competitors and what they do better",
-  "Website speed, mobile experience and conversion leaks",
-  "Google Business Profile and review gaps",
-  "Ad spend waste (if you run ads)",
-  "A 90-day plan with estimated patient opportunity",
+  ["Maps visibility", "Where you rank on Google Maps across your neighborhood"],
+  ["Competitors", "Your top 3 local competitors and what they do better"],
+  ["Website", "Speed, mobile experience and conversion leaks"],
+  ["Reviews", "Google Business Profile and review gaps"],
+  ["Ad spend", "Wasted budget, if you run ads"],
+  ["90-day plan", "Prioritized actions with an estimated patient opportunity"],
 ];
 
 export default function FreeAuditPage() {
   return (
-    <section className="relative overflow-hidden bg-ink pb-24 pt-36 text-white">
-      <div className="grain absolute inset-0 opacity-60" />
-      <div className="absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-mint-400/20 blur-3xl" />
-      <div className="container-x relative grid gap-14 lg:grid-cols-[1fr_1.1fr]">
+    <section className="relative overflow-hidden pb-24 pt-40 sm:pt-48">
+      <Constellation density={0.00006} />
+      <div className="absolute -right-40 top-0 h-[36rem] w-[36rem] rounded-full bg-iris-200/50 blur-[120px]" />
+      <div className="container-x relative grid gap-14 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="eyebrow text-mint-300">Free growth audit</p>
-          <h1 className="mt-5 text-5xl leading-[1.02] sm:text-6xl">
-            Find out exactly where your <em className="text-mint-300">new patients</em> are going.
+          <p className="eyebrow animate-rise">Free growth audit</p>
+          <h1 className="display mt-8 animate-rise text-[56px] sm:text-[88px] lg:text-[100px] [animation-delay:80ms]">
+            Find where your patients <span className="text-iris">go.</span>
           </h1>
-          <p className="mt-6 max-w-lg text-lg text-white/70">
-            A dental marketing specialist will personally review your online presence and send you a clear, prioritized plan within 48 hours. Free, and no obligation.
+          <p className="mt-8 max-w-lg animate-rise text-xl leading-relaxed text-muted [animation-delay:160ms]">
+            A dental marketing specialist personally reviews your online presence and sends a clear, prioritized plan within 48 hours. Free, no obligation.
           </p>
-          <ul className="mt-10 space-y-4">
-            {includes.map((i) => (
-              <li key={i} className="flex gap-3 text-white/80">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint-400/15 text-mint-300"><Icon name="check" className="h-4 w-4" /></span>
-                {i}
-              </li>
+          <dl className="mt-14 divide-y divide-ink/10 border-y border-ink/10">
+            {includes.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[9rem_1fr] gap-4 py-4">
+                <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/60">{k}</dt>
+                <dd className="text-[16px]">{v}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
-        <div className="text-ink">
+        <div className="lg:pt-6">
           <LeadForm source="free-audit" />
         </div>
       </div>

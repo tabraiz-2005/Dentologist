@@ -26,20 +26,20 @@ export default async function ServicePage({ params }: Props) {
     <>
       <JsonLd data={[serviceLd(s), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }])]} />
       <PageHeader eyebrow={s.name} title={s.headline} intro={s.intro}>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Link href="/free-audit" className="btn-mint">Get a free {s.name.toLowerCase()} audit</Link>
-          <Link href="/pricing" className="btn border border-white/20 text-white hover:bg-white/10">See plans</Link>
+        <div className="mt-12 flex flex-wrap items-center gap-8">
+          <Link href="/free-audit" className="btn-dark">Get a free {s.name.toLowerCase()} audit</Link>
+          <Link href="/pricing" className="btn-text">See plans <span aria-hidden="true">→</span></Link>
         </div>
       </PageHeader>
 
       <section className="container-x grid gap-14 py-24 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <p className="eyebrow">What&apos;s included</p>
-          <h2 className="h-section mt-5">Everything handled, end to end.</h2>
+          <h2 className="h-section mt-8">Everything handled, end to end.</h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {s.deliverables.map((d) => (
-              <li key={d} className="flex gap-3 rounded-2xl border border-ink/10 bg-white p-5 text-sm">
-                <Icon name="check" className="h-5 w-5 shrink-0 text-mint-600" /> {d}
+              <li key={d} className="flex gap-3 rounded-[20px] bg-mist p-5 text-[15px]">
+                <Icon name="check" className="h-5 w-5 shrink-0 text-iris-600" /> {d}
               </li>
             ))}
           </ul>
@@ -47,8 +47,8 @@ export default async function ServicePage({ params }: Props) {
           <p className="eyebrow mt-20">How we measure it</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {s.outcomes.map((o) => (
-              <div key={o.label} className="rounded-2xl bg-ink p-6 text-white">
-                <p className="font-display text-xl text-mint-300">{o.label}</p>
+              <div key={o.label} className="relative overflow-hidden rounded-[24px] bg-ink p-6 text-white">
+                <p className="text-xl tracking-[-0.02em] text-iris-200">{o.label}</p>
                 <p className="mt-2 text-sm text-white/60">{o.detail}</p>
               </div>
             ))}
@@ -59,14 +59,14 @@ export default async function ServicePage({ params }: Props) {
         </aside>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="py-20">
         <div className="container-x">
-          <h2 className="text-3xl">Pairs well with</h2>
+          <h2 className="display text-5xl">Pairs well with</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {others.map((o) => (
-              <Link key={o.slug} href={`/services/${o.slug}`} className="card transition hover:-translate-y-1">
-                <Icon name={o.icon} className="h-6 w-6 text-mint-600" />
-                <h3 className="mt-4 text-xl">{o.name}</h3>
+              <Link key={o.slug} href={`/services/${o.slug}`} className="card transition hover:bg-white hover:shadow-soft">
+                <Icon name={o.icon} className="h-6 w-6 text-iris-600" />
+                <h3 className="h-card mt-10">{o.name}</h3>
                 <p className="mt-2 text-sm text-ink/60">{o.short}</p>
               </Link>
             ))}

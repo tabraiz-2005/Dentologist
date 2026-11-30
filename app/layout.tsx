@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 import ScrollReveal from "@/components/ScrollReveal";
+import Constellation from "@/components/Constellation";
 import { JsonLd } from "@/components/ui";
 import { organizationLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1B2B",
+  themeColor: "#EBEBED",
   width: "device-width",
   initialScale: 1,
 };
@@ -50,8 +51,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <JsonLd data={organizationLd()} />
         <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        {/* The site sits on a rounded "sheet" inside a soft grey frame */}
+        <div className="relative m-2 overflow-clip rounded-[24px] bg-pearl sm:m-3 sm:rounded-[32px]">
+          <Constellation fixed density={0.00004} opacity={0.8} />
+          <div className="relative">
+            <main id="main">{children}</main>
+            <Footer />
+          </div>
+        </div>
         <ChatWidget />
         <ScrollReveal />
       </body>

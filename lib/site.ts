@@ -34,9 +34,9 @@ export const site = {
 };
 
 export const nav = [
+  { label: "How it works", href: "/#how" },
+  { label: "Proof", href: "/#proof" },
   { label: "Services", href: "/services" },
-  { label: "How it works", href: "/#process" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Locations", href: "/locations" },
-  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/#faq" },
 ];

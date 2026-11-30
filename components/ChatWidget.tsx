@@ -21,8 +21,12 @@ export default function ChatWidget() {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const t = setTimeout(() => setNudge(true), 9000);
-    return () => clearTimeout(t);
+    const t = setTimeout(() => setNudge(true), 25000);
+    const hide = setTimeout(() => setNudge(false), 37000);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(hide);
+    };
   }, []);
 
   useEffect(() => {
@@ -57,7 +61,7 @@ export default function ChatWidget() {
       {!open && nudge && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-24 right-6 z-50 max-w-[15rem] animate-rise rounded-2xl rounded-br-sm bg-white px-4 py-3 text-left text-sm text-ink shadow-soft"
+          className="fixed bottom-24 right-6 z-50 max-w-[15rem] animate-rise rounded-3xl rounded-br-md bg-white px-5 py-3.5 text-left text-sm text-ink shadow-soft"
         >
           Want to see how many patients you&apos;re missing? Ask me 👋
         </button>
@@ -69,7 +73,7 @@ export default function ChatWidget() {
           setNudge(false);
         }}
         aria-label={open ? "Close chat" : "Open chat with Dentologist assistant"}
-        className="fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-ink text-mint-300 shadow-glow transition hover:scale-105"
+        className="fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-ink text-white shadow-float transition hover:scale-105"
       >
         <Icon name={open ? "close" : "chat"} className="h-6 w-6" />
       </button>
@@ -78,19 +82,20 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label="Dentologist chat assistant"
-          className="fixed bottom-24 right-4 z-50 flex h-[min(34rem,calc(100vh-8rem))] w-[calc(100vw-2rem)] max-w-sm animate-rise flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-soft sm:right-6"
+          className="fixed bottom-24 right-4 z-50 flex h-[min(34rem,calc(100vh-8rem))] w-[calc(100vw-2rem)] max-w-sm animate-rise flex-col overflow-hidden rounded-[28px] border border-ink/[0.06] bg-white shadow-float sm:right-6"
         >
-          <div className="flex items-center gap-3 bg-ink px-5 py-4 text-white">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-mint-400 font-display font-semibold text-ink">D</span>
-            <div>
+          <div className="relative flex items-center gap-3 overflow-hidden bg-ink px-5 py-4 text-white">
+            <div className="absolute -right-10 -top-16 h-40 w-40 rounded-full bg-iris-600/60 blur-3xl" />
+            <span className="relative grid h-9 w-9 place-items-center rounded-full bg-iris font-semibold text-white">D</span>
+            <div className="relative">
               <p className="text-sm font-semibold">Denti · Growth assistant</p>
               <p className="flex items-center gap-1.5 text-xs text-white/60">
-                <span className="h-1.5 w-1.5 rounded-full bg-mint-400" /> Online now
+                <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-400" /> Online now
               </p>
             </div>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-pearl/60 p-4" aria-live="polite">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-mist p-4" aria-live="polite">
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <p
@@ -112,7 +117,7 @@ export default function ChatWidget() {
             {messages.length === 1 && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {QUICK.map((q) => (
-                  <button key={q} onClick={() => send(q)} className="rounded-full border border-ink/15 bg-white px-3 py-1.5 text-xs font-medium hover:border-mint-500">
+                  <button key={q} onClick={() => send(q)} className="rounded-full border border-ink/15 bg-white px-3 py-1.5 text-xs font-medium hover:border-iris-400">
                     {q}
                   </button>
                 ))}
@@ -132,11 +137,11 @@ export default function ChatWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about growing your practice…"
-              className="input border-0 bg-pearl py-2.5 focus:ring-2"
+              className="input border-0 bg-mist py-3 focus:ring-2"
               aria-label="Message"
               maxLength={1000}
             />
-            <button type="submit" disabled={loading || !input.trim()} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mint-400 text-ink disabled:opacity-40" aria-label="Send">
+            <button type="submit" disabled={loading || !input.trim()} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-white disabled:opacity-30" aria-label="Send">
               <Icon name="send" className="h-4 w-4" />
             </button>
           </form>

@@ -63,12 +63,12 @@ export default function LeadForm({ source = "free-audit", compact = false }: { s
 
   if (status === "done") {
     return (
-      <div className="card text-center" role="status">
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-mint-100 text-mint-600">
+      <div className="rounded-[32px] bg-mist p-10 text-center sm:p-14" role="status">
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-ink text-white">
           <Icon name="check" className="h-7 w-7" />
         </div>
-        <h3 className="mt-5 text-3xl">You&apos;re in, {form.name.split(" ")[0]}.</h3>
-        <p className="mx-auto mt-3 max-w-sm text-ink/70">
+        <h3 className="display mt-6 text-5xl">You&apos;re in, {form.name.split(" ")[0]}.</h3>
+        <p className="mx-auto mt-4 max-w-sm text-lg text-muted">
           A dental growth specialist is reviewing {form.practice || "your practice"} now. Expect your audit and a short call invite within 48 hours.
         </p>
       </div>
@@ -78,13 +78,13 @@ export default function LeadForm({ source = "free-audit", compact = false }: { s
   const err = (k: string) => fieldErrors[k]?.[0];
 
   return (
-    <form onSubmit={submit} className="card relative" noValidate>
+    <form onSubmit={submit} className="relative rounded-[32px] bg-mist p-6 sm:p-10" noValidate>
       <div className="mb-6 flex items-center justify-between">
-        <p className="text-sm font-semibold">{step === 1 ? "Tell us about your practice" : "Where should we send your audit?"}</p>
-        <p className="text-xs font-semibold text-ink/50">Step {step} of 2</p>
+        <p className="font-mono text-[12px] uppercase tracking-[0.12em]">{step === 1 ? "Tell us about your practice" : "Where should we send your audit?"}</p>
+        <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/50">0{step} / 02</p>
       </div>
-      <div className="mb-7 h-1 overflow-hidden rounded-full bg-ink/5">
-        <div className="h-full rounded-full bg-mint-400 transition-all duration-500" style={{ width: step === 1 ? "50%" : "100%" }} />
+      <div className="mb-8 h-[3px] overflow-hidden rounded-full bg-ink/10">
+        <div className="h-full rounded-full bg-iris transition-all duration-500" style={{ width: step === 1 ? "50%" : "100%" }} />
       </div>
 
       {/* Honeypot — hidden from humans */}
@@ -101,8 +101,8 @@ export default function LeadForm({ source = "free-audit", compact = false }: { s
                   key={g}
                   onClick={() => toggleGoal(g)}
                   aria-pressed={form.goals.includes(g)}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
-                    form.goals.includes(g) ? "border-ink bg-ink text-white" : "border-ink/15 bg-white hover:border-ink/40"
+                  className={`rounded-full border px-4 py-2.5 text-[15px] transition ${
+                    form.goals.includes(g) ? "border-ink bg-ink text-white" : "border-ink/[0.08] bg-white hover:border-iris-300"
                   }`}
                 >
                   {g}
@@ -117,7 +117,7 @@ export default function LeadForm({ source = "free-audit", compact = false }: { s
               <div className="grid grid-cols-4 gap-2">
                 {LOCATIONS.map((l) => (
                   <button type="button" key={l} onClick={() => set("locations", l)} aria-pressed={form.locations === l}
-                    className={`rounded-xl border py-2.5 text-sm font-semibold transition ${form.locations === l ? "border-mint-500 bg-mint-50 text-ink" : "border-ink/15 bg-white"}`}>
+                    className={`rounded-2xl border py-3.5 font-mono text-sm transition ${form.locations === l ? "border-ink bg-ink text-white" : "border-ink/[0.08] bg-white hover:border-iris-300"}`}>
                     {l}
                   </button>
                 ))}
@@ -148,23 +148,23 @@ export default function LeadForm({ source = "free-audit", compact = false }: { s
             <label htmlFor="message" className="label">Anything we should know? (optional)</label>
             <textarea id="message" rows={3} className="input" value={form.message} onChange={(e) => set("message", e.target.value)} placeholder="e.g. We just added a CBCT scanner and want more implant cases." />
           </div>
-          <p className="text-xs text-ink/50">Please don&apos;t include any patient health information. We&apos;ll never share your details.</p>
+          <p className="text-sm text-ink/50">Please don&apos;t include any patient health information. We&apos;ll never share your details.</p>
         </div>
       )}
 
-      {status === "error" && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
+      {status === "error" && <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
 
-      <div className="mt-7 flex items-center gap-3">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
         {step === 2 && (
-          <button type="button" onClick={() => setStep(1)} className="btn-ghost">Back</button>
+          <button type="button" onClick={() => setStep(1)} className="btn-light">Back</button>
         )}
-        <button type="submit" disabled={status === "sending" || (step === 1 && form.practice.trim().length < 2)} className="btn-primary flex-1">
-          {status === "sending" ? "Sending…" : step === 1 ? "Continue" : "Get my free audit"}
-          <Icon name="arrow" className="h-4 w-4" />
+        <p className="text-[15px] text-ink/50">We only use this to reply to you.</p>
+        <button type="submit" disabled={status === "sending" || (step === 1 && form.practice.trim().length < 2)} className="btn-dark ml-auto">
+          {status === "sending" ? "Sending…" : step === 1 ? "Continue" : "Get my free audit"} <span aria-hidden="true">→</span>
         </button>
       </div>
-      <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-ink/50">
-        <Icon name="shield" className="h-3.5 w-3.5" /> No contracts · No spam · Delivered in 48 hours
+      <p className="mt-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/40">
+        <Icon name="shield" className="h-3.5 w-3.5" /> No contracts · No spam · 48-hour delivery
       </p>
     </form>
   );

@@ -45,7 +45,12 @@ uvicorn main:app --reload --port 8000
 - `lib/content.ts`: city pages, FAQs, process steps, pricing plans
 - `app/page.tsx`: homepage sections
 
+## Design
+Light, airy layout on a rounded "sheet" inside a soft grey frame. Lavender/iris accents (`tailwind.config.ts`), Geist + Geist Mono type, oversized thin headlines, mono uppercase labels, a floating dark pill navigation with active-section highlight, and a drifting constellation background (`components/Constellation.tsx`).
+
 ## Signature features
+- **3D hero board** (`components/HeroScene.tsx`): patient "pulses" flow along glowing traces into a crown.
+- **Proof panel** (`components/ProofPanel.tsx`): live-style call readout (clearly marked as a sample) + growth plan card.
 - **3D implant scroll story** (`components/ImplantStory.tsx`, three.js): as visitors scroll, an implant screws into the jaw, the abutment connects and the crown lands, each stage tied to part of the marketing system. It loads lazily, pauses when off-screen, follows the mouse and falls back gracefully if WebGL isn't available.
 - **Scroll reveal** animations: add `data-reveal` to any element.
 

@@ -1,196 +1,172 @@
 import Link from "next/link";
 import Faq from "@/components/Faq";
-import RoiCalculator from "@/components/RoiCalculator";
+import HeroScene from "@/components/HeroScene";
 import ImplantStory from "@/components/ImplantStory";
-import { CtaBand, Icon } from "@/components/ui";
-import { faqs, processSteps } from "@/lib/content";
+import LeadForm from "@/components/LeadForm";
+import ProofPanel from "@/components/ProofPanel";
+import RoiCalculator from "@/components/RoiCalculator";
+import { Icon } from "@/components/ui";
+import { faqs } from "@/lib/content";
 import { services } from "@/lib/services";
 
-const practiceTypes = ["General dentistry", "Implant centers", "Orthodontics", "Cosmetic dentistry", "Pediatric dentistry", "Periodontics", "Endodontics", "Multi-location groups", "DSOs"];
+const practiceTypes = ["General dentistry", "Implant centers", "Orthodontics", "Cosmetic dentistry", "Pediatric", "Periodontics", "Endodontics", "Multi-location groups", "DSOs"];
+
+const stats = [
+  { v: "1", tone: "text-coral", label: "number we report first: your cost per booked patient." },
+  { v: "48h", tone: "text-iris", label: "to deliver your free growth audit, by a dental specialist." },
+  { v: "1:1", tone: "text-ink", label: "practice per territory. We never work for your competitor." },
+];
+
+const plan = [
+  { n: "01", t: "You share your goals", b: "Which treatments you want more of, your current numbers and access to your accounts.", tag: "Week 0" },
+  { n: "02", t: "We build and launch", b: "Tracking, landing pages, campaigns and SEO foundations go live, call tracking from day one.", tag: "Weeks 1–4" },
+  { n: "03", t: "You see the result", b: "Cost per booked patient against your baseline, and a clear plan for the next 90 days.", tag: "Month 3" },
+];
+
+const audiences = [
+  { t: "Single practices", b: "A steady pipeline of new patients without hiring a marketing team." },
+  { t: "Specialists", b: "Implant, ortho and cosmetic cases, targeted by treatment and value." },
+  { t: "Groups & DSOs", b: "Multi-location SEO, ads and reporting in one dashboard." },
+];
 
 export default function Home() {
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="relative overflow-hidden bg-ink pb-24 pt-36 text-white sm:pt-44">
-        <div className="grain absolute inset-0 opacity-60" />
-        <div className="absolute -right-32 top-10 h-[36rem] w-[36rem] rounded-full bg-mint-400/20 blur-3xl" />
-        <div className="absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
-
-        <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.15fr_1fr]">
-          <div className="animate-rise">
-            <p className="eyebrow text-mint-300">Dental-only growth agency · Silicon Valley</p>
-            <h1 className="mt-6 text-5xl leading-[0.98] sm:text-7xl">
-              More booked patients.
-              <span className="block italic text-mint-300">Less guesswork.</span>
+      <section className="relative min-h-[100svh] pt-36 sm:pt-44">
+        <div className="absolute right-0 top-20 h-[40rem] w-[40rem] rounded-full bg-iris-200/40 blur-[120px]" />
+        <div className="container-x relative grid items-center gap-6 lg:grid-cols-[1.15fr_1fr]">
+          <div className="relative z-10">
+            <p className="eyebrow animate-rise">Dental-only growth agency</p>
+            <h1 className="display mt-8 animate-rise text-[clamp(52px,6.3vw,112px)] [animation-delay:80ms]">
+              <span className="block whitespace-nowrap">More patients.</span>
+              <span className="block whitespace-nowrap">Less guesswork.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/70">
-              Dentologist helps US dental practices attract high-value patients for implants, Invisalign and cosmetic care, using SEO, Google Ads, conversion-built websites and AI chat. We report one number first: <strong className="text-white">cost per booked patient.</strong>
+            <p className="mt-10 max-w-[34rem] animate-rise text-lg leading-relaxed text-muted sm:text-[21px] [animation-delay:160ms]">
+              Dentologist is the growth agency built only for dental practices. We run SEO, Google Ads, websites and AI chat, and report one number first: what each booked patient cost you.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/free-audit" className="btn-mint px-7 py-4 text-base">
-                Get my free growth audit <Icon name="arrow" className="h-4 w-4" />
-              </Link>
-              <Link href="/services" className="btn border border-white/20 px-7 py-4 text-base text-white hover:bg-white/10">
-                Explore services
-              </Link>
-            </div>
-            <ul className="mt-10 grid max-w-lg grid-cols-1 gap-3 text-sm text-white/70 sm:grid-cols-3">
-              {["100% dental-focused", "One practice per area", "Month-to-month"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <Icon name="check" className="h-4 w-4 text-mint-400" /> {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Illustrative dashboard — shows the reporting style, not client data */}
-          <div className="relative animate-rise [animation-delay:150ms]" aria-hidden="true">
-            <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl">
-              <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Your growth dashboard</p>
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/60">Sample</span>
-              </div>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                {[
-                  { k: "Booked patients", v: "↑ tracked", c: "text-mint-300" },
-                  { k: "Cost / booked patient", v: "$ reported", c: "text-white" },
-                  { k: "Calls answered", v: "% recorded", c: "text-white" },
-                  { k: "Map pack rank", v: "Geo-grid", c: "text-gold" },
-                ].map((m) => (
-                  <div key={m.k} className="rounded-2xl bg-white/[0.06] p-4">
-                    <p className="text-[11px] text-white/50">{m.k}</p>
-                    <p className={`mt-1 font-display text-xl ${m.c}`}>{m.v}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-4 rounded-2xl bg-white/[0.06] p-4">
-                <p className="text-[11px] text-white/50">New-patient leads by channel</p>
-                <div className="mt-4 flex h-28 items-end gap-2">
-                  {[34, 48, 42, 60, 55, 72, 68, 84, 79, 92, 88, 100].map((h, i) => (
-                    <div key={i} className="flex-1 rounded-t-md bg-gradient-to-t from-mint-600/60 to-mint-300" style={{ height: `${h}%` }} />
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="absolute -bottom-6 -left-6 hidden rounded-2xl bg-white p-4 text-ink shadow-soft sm:block">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink/50">New lead · 11:42 PM</p>
-              <p className="mt-1 text-sm font-semibold">Implant consult request</p>
-              <p className="text-xs text-ink/60">Captured by AI chat while you slept</p>
+            <div className="mt-12 flex animate-rise flex-wrap items-center gap-8 [animation-delay:240ms]">
+              <Link href="/free-audit" className="btn-dark px-8 py-5">Get your free audit <span aria-hidden="true">→</span></Link>
+              <Link href="#how" className="btn-text">How it works <span aria-hidden="true">→</span></Link>
             </div>
           </div>
+          <HeroScene className="h-[380px] animate-rise sm:h-[520px] lg:h-[640px] [animation-delay:200ms]" />
+        </div>
+        <div className="container-x relative mt-4 flex justify-end pb-10">
+          <Link href="#stats" className="btn-dark hidden sm:inline-flex">
+            <Icon name="down" className="h-4 w-4" /> Scroll for more
+          </Link>
         </div>
       </section>
 
-      {/* ---------- PRACTICE TYPES MARQUEE ---------- */}
-      <section className="border-b border-ink/5 bg-white py-7" aria-label="Practice types we serve">
-        <div className="relative overflow-hidden">
-          <div className="flex w-max animate-marquee gap-12 whitespace-nowrap pr-12">
+      {/* ---------- PRACTICE TYPES ---------- */}
+      <section className="border-y border-ink/[0.06] py-6" aria-label="Practice types we serve">
+        <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+          <div className="flex w-max animate-marquee gap-14 whitespace-nowrap pr-14">
             {[...practiceTypes, ...practiceTypes].map((p, i) => (
-              <span key={i} className="flex items-center gap-12 font-display text-xl text-ink/40">
-                {p} <span className="text-mint-400">✦</span>
+              <span key={i} className="flex items-center gap-14 font-mono text-[13px] uppercase tracking-[0.16em] text-ink/45">
+                {p} <span className="h-1.5 w-1.5 rounded-full bg-iris-300" />
               </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ---------- PROBLEM ---------- */}
-      <section className="container-x py-24 sm:py-32">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
-          <div>
-            <p className="eyebrow">Why dental-only</p>
-            <h2 data-reveal className="h-section mt-5">Generic agencies sell clicks. Practices need patients in chairs.</h2>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {[
-              { t: "They don't know dentistry", b: "An implant patient and a cleaning patient need different keywords, pages, offers and follow-up. We build around your treatment mix." },
-              { t: "They report vanity metrics", b: "Impressions and clicks don't pay for a CBCT scanner. We report calls, booked appointments and cost per booked patient." },
-              { t: "They work for your competitor", b: "We partner with one practice per area for the same treatment focus. Your market is locked while you're with us." },
-              { t: "They lock you into contracts", b: "After a 90-day onboarding, every plan is month-to-month. We earn the next month every month." },
-            ].map((c) => (
-              <div key={c.t} className="card">
-                <h3 className="font-sans text-lg font-semibold">{c.t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/65">{c.b}</p>
-              </div>
-            ))}
-          </div>
+      {/* ---------- STATS ---------- */}
+      <section id="stats" className="container-x scroll-mt-28 py-16 sm:py-24">
+        <div className="grid gap-5 md:grid-cols-3">
+          {stats.map((s) => (
+            <div key={s.v} className="card" data-reveal>
+              <p className={`text-[88px] font-light leading-none tracking-[-0.07em] sm:text-[112px] ${s.tone}`}>{s.v}</p>
+              <p className="mt-8 max-w-xs text-[19px] leading-snug text-ink/80">{s.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* ---------- 3D IMPLANT SCROLL STORY ---------- */}
+      {/* ---------- 3D IMPLANT STORY ---------- */}
       <ImplantStory />
 
       {/* ---------- SERVICES ---------- */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className="container-x">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow">What we do</p>
-              <h2 data-reveal className="h-section mt-5 max-w-2xl">A complete patient-acquisition system, run by dental marketers.</h2>
-            </div>
-            <Link href="/services" className="btn-ghost">All services</Link>
+      <section id="services" className="container-x scroll-mt-28 py-24 sm:py-32">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div>
+            <p className="eyebrow">What we do</p>
+            <h2 className="h-section mt-8 max-w-4xl" data-reveal>Everything that fills a schedule.</h2>
           </div>
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`} className="group card flex flex-col transition hover:-translate-y-1 hover:shadow-glow" data-reveal>
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-mint-50 text-mint-600 transition group-hover:bg-ink group-hover:text-mint-300">
-                  <Icon name={s.icon} className="h-6 w-6" />
+          <Link href="/services" className="btn-text shrink-0">All services <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((s, i) => (
+            <Link key={s.slug} href={`/services/${s.slug}`} className="group card flex min-h-[22rem] flex-col transition duration-300 hover:bg-white hover:shadow-soft" data-reveal>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-sm text-iris">{String(i + 1).padStart(2, "0")}</span>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition group-hover:bg-ink group-hover:text-white">
+                  <Icon name={s.icon} className="h-5 w-5" />
                 </span>
-                <h3 className="mt-6 text-2xl">{s.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/65">{s.short}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
-                  Learn more <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
+              </div>
+              <h3 className="h-card mt-auto pt-16">{s.name}</h3>
+              <p className="mt-3 text-[16px] leading-relaxed text-muted">{s.short}</p>
+              <span className="mt-6 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.12em] text-ink/70 transition group-hover:gap-3 group-hover:text-iris">
+                Explore <Icon name="arrow" className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- PROOF ---------- */}
+      <ProofPanel />
+
+      {/* ---------- FIRST 90 DAYS (dark) ---------- */}
+      <section id="plan" className="container-x scroll-mt-28 py-10 sm:py-16">
+        <div className="relative overflow-hidden rounded-[36px] bg-ink px-6 py-20 text-white sm:px-16 sm:py-28">
+          <div className="absolute -right-32 -top-48 h-[44rem] w-[44rem] rounded-full bg-iris-600/45 blur-[140px]" />
+          <div className="relative">
+            <p className="eyebrow text-white/50">For practice owners</p>
+            <h2 className="display mt-8 max-w-3xl text-[48px] sm:text-7xl lg:text-[96px]">What the first 90 days look like</h2>
+            <p className="mt-8 text-xl text-white/65">One clear goal, measured honestly either way.</p>
+            <div className="mt-16 grid gap-5 lg:grid-cols-3">
+              {plan.map((p) => (
+                <div key={p.n} className="flex min-h-[22rem] flex-col rounded-[28px] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm sm:p-10" data-reveal>
+                  <span className="font-mono text-sm text-iris-300">{p.n}</span>
+                  <h3 className="mt-auto pt-16 text-[30px] tracking-[-0.04em] sm:text-[34px]">{p.t}</h3>
+                  <p className="mt-4 text-[17px] leading-relaxed text-white/60">{p.b}</p>
+                  <span className="tag-dark mt-8 self-start">{p.tag}</span>
+                </div>
+              ))}
+            </div>
+            <Link href="#audit" className="btn-light mt-14">Request an audit <Icon name="down" className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
 
-      {/* ---------- PROCESS ---------- */}
-      <section id="process" className="container-x scroll-mt-24 py-24 sm:py-32">
-        <p className="eyebrow">How it works</p>
-        <h2 data-reveal className="h-section mt-5 max-w-3xl">From audit to fully booked in four steps.</h2>
-        <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10 md:grid-cols-2 lg:grid-cols-4">
-          {processSteps.map((s) => (
-            <li key={s.n} className="bg-pearl p-8" data-reveal>
-              <span className="font-display text-5xl text-mint-500">{s.n}</span>
-              <h3 className="mt-6 font-sans text-lg font-semibold">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink/65">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       {/* ---------- ROI ---------- */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className="container-x">
-          <div className="max-w-2xl">
+      <section className="container-x py-24 sm:py-32">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-end">
+          <div>
             <p className="eyebrow">Do the math</p>
-            <h2 data-reveal className="h-section mt-5">What would a few more patients a month be worth?</h2>
-            <p className="mt-5 text-ink/65">Drag the sliders to estimate the revenue opportunity for your practice.</p>
+            <h2 className="h-section mt-8" data-reveal>What is one more patient worth?</h2>
           </div>
-          <div className="mt-12">
-            <RoiCalculator />
-          </div>
+          <p className="max-w-xl text-lg text-muted lg:justify-self-end">Drag the sliders to estimate the revenue opportunity for your practice. Your audit models it with real market data.</p>
+        </div>
+        <div className="mt-14" data-reveal>
+          <RoiCalculator />
         </div>
       </section>
 
       {/* ---------- COMPARISON ---------- */}
-      <section className="container-x py-24 sm:py-32">
-        <div className="text-center">
-          <p className="eyebrow justify-center">The difference</p>
-          <h2 data-reveal className="h-section mx-auto mt-5 max-w-3xl">Dentologist vs. the usual options</h2>
-        </div>
-        <div className="mt-14 overflow-x-auto rounded-3xl border border-ink/10 bg-white shadow-soft">
-          <table className="w-full min-w-[640px] text-left text-sm">
+      <section className="container-x py-16 sm:py-24">
+        <p className="eyebrow">The difference</p>
+        <h2 className="h-section mt-8 max-w-4xl" data-reveal>Not another generalist agency.</h2>
+        <div className="mt-14 overflow-x-auto rounded-[32px] bg-mist p-2 sm:p-3">
+          <table className="w-full min-w-[680px] text-left">
             <thead>
-              <tr className="border-b border-ink/10">
-                <th className="p-5 font-semibold text-ink/50" scope="col"></th>
-                <th className="bg-ink p-5 font-display text-lg text-white" scope="col">Dentologist</th>
-                <th className="p-5 font-semibold" scope="col">Generalist agency</th>
-                <th className="p-5 font-semibold" scope="col">Doing it yourself</th>
+              <tr>
+                <th className="p-5" scope="col"><span className="sr-only">Feature</span></th>
+                <th className="rounded-t-[22px] bg-ink p-5 font-mono text-[12px] font-normal uppercase tracking-[0.12em] text-white" scope="col">Dentologist</th>
+                <th className="p-5 font-mono text-[12px] font-normal uppercase tracking-[0.12em] text-ink/60" scope="col">Generalist agency</th>
+                <th className="p-5 font-mono text-[12px] font-normal uppercase tracking-[0.12em] text-ink/60" scope="col">DIY</th>
               </tr>
             </thead>
             <tbody>
@@ -202,12 +178,12 @@ export default function Home() {
                 ["HIPAA-conscious workflows", true, "Rarely", "Depends"],
                 ["24/7 AI patient chat", true, false, false],
                 ["Month-to-month after onboarding", true, "Rarely", true],
-              ].map(([label, a, b, c]) => (
-                <tr key={label as string} className="border-b border-ink/5 last:border-0">
-                  <th scope="row" className="p-5 font-medium">{label}</th>
+              ].map(([label, a, b, c], r, arr) => (
+                <tr key={label as string} className="border-t border-ink/[0.06]">
+                  <th scope="row" className="p-5 text-[16px] font-normal">{label}</th>
                   {[a, b, c].map((v, i) => (
-                    <td key={i} className={`p-5 ${i === 0 ? "bg-mint-50/60 font-semibold" : "text-ink/60"}`}>
-                      {v === true ? <Icon name="check" className="h-5 w-5 text-mint-600" /> : v === false ? <span className="text-ink/30">✕</span> : v}
+                    <td key={i} className={`p-5 ${i === 0 ? `bg-white ${r === arr.length - 1 ? "rounded-b-[22px]" : ""}` : "text-ink/55"}`}>
+                      {v === true ? <Icon name="check" className="h-5 w-5 text-iris" /> : v === false ? <span className="text-ink/25">✕</span> : <span className="text-[15px]">{v}</span>}
                     </td>
                   ))}
                 </tr>
@@ -217,47 +193,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- FOUNDING PARTNERS (honest social proof for a new agency) ---------- */}
-      <section className="bg-ink py-24 text-white sm:py-32">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow text-mint-300">Founding partner program</p>
-            <h2 className="h-section mt-5">We&apos;re choosing a small group of practices to grow with first.</h2>
-            <p className="mt-6 max-w-xl text-white/70">
-              Founding partners get senior-strategist attention, locked founding pricing, and first claim on their territory. In return, we ask for honest feedback and — if we earn it — a case study.
-            </p>
-            <Link href="/free-audit" className="btn-mint mt-9">Apply for a founding spot</Link>
-          </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {[
-              { t: "Locked founding pricing", b: "Your rate stays fixed for as long as you stay." },
-              { t: "Territory priority", b: "First claim on your area before we open it to others." },
-              { t: "Senior strategist", b: "Direct access to the founding team, not a junior account manager." },
-              { t: "90-day performance review", b: "If we're not moving your numbers, we'll tell you — and adjust." },
-            ].map((p) => (
-              <li key={p.t} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6" data-reveal>
-                <Icon name="check" className="h-5 w-5 text-mint-400" />
-                <h3 className="mt-4 font-sans font-semibold">{p.t}</h3>
-                <p className="mt-2 text-sm text-white/60">{p.b}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* ---------- FAQ ---------- */}
-      <section className="container-x py-24 sm:py-32">
-        <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
-          <div>
-            <p className="eyebrow">FAQ</p>
-            <h2 className="h-section mt-5">Questions dentists ask us</h2>
-            <p className="mt-5 text-ink/65">Still curious? Ask Denti, our assistant, in the corner — or <Link href="/contact" className="font-semibold underline decoration-mint-400 underline-offset-4">talk to a human</Link>.</p>
+      <section id="faq" className="container-x scroll-mt-28 py-24 sm:py-32">
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.6fr]">
+          <div className="lg:sticky lg:top-36 lg:self-start">
+            <p className="eyebrow">Questions</p>
+            <h2 className="h-section mt-8" data-reveal>Straight answers</h2>
+            <p className="mt-8 text-lg text-muted">What we do, how we measure it, and what we won&apos;t promise.</p>
           </div>
           <Faq items={faqs} />
         </div>
       </section>
 
-      <CtaBand />
+      {/* ---------- AUDIT FORM ---------- */}
+      <section id="audit" className="container-x scroll-mt-28 pb-24 pt-8 sm:pb-32">
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.25fr]">
+          <div>
+            <p className="eyebrow">Free growth audit</p>
+            <h2 className="display mt-8 text-[56px] sm:text-[88px] lg:text-[104px]" data-reveal>Get your free audit.</h2>
+            <p className="mt-8 max-w-md text-xl leading-relaxed text-muted">A dental specialist reviews your rankings, website, reviews and ads, and tells you exactly where patients are slipping away.</p>
+            <ul className="mt-14 space-y-8">
+              {audiences.map((a) => (
+                <li key={a.t} className="grid grid-cols-[1.75rem_1fr] gap-3">
+                  <span className="mt-1.5 grid h-5 w-5 place-items-center rounded-full bg-iris-100"><span className="h-2.5 w-2.5 rounded-full bg-iris" /></span>
+                  <div>
+                    <p className="text-[21px] tracking-[-0.02em]">{a.t}</p>
+                    <p className="mt-1.5 text-[17px] text-muted">{a.b}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-14 rounded-[24px] border border-iris-200 bg-iris-50 p-6">
+              <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-iris-700">Founding partner program</p>
+              <p className="mt-2 text-[16px] text-ink/75">Our first practices get locked founding pricing, territory priority and direct access to the founding team.</p>
+            </div>
+          </div>
+          <LeadForm source="home" />
+        </div>
+      </section>
     </>
   );
 }

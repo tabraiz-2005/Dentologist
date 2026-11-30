@@ -17,13 +17,13 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="About us" title={<>Built for dentists, <em className="text-mint-300">by people obsessed with growth.</em></>}
+      <PageHeader eyebrow="About us" title={<>Built for dentists, <span className="text-iris">by people obsessed with growth.</span></>}
         intro="Dentologist was founded on a simple idea: dental practices deserve a marketing partner that understands dentistry as well as it understands data." />
 
       <section className="container-x grid gap-16 py-24 lg:grid-cols-2">
         <div>
           <p className="eyebrow">Our story</p>
-          <h2 className="h-section mt-5">Most dental marketing is built for agencies, not practices.</h2>
+          <h2 className="h-section mt-8">Most dental marketing is built for agencies, not practices.</h2>
         </div>
         <div className="space-y-5 text-lg leading-relaxed text-ink/70">
           {/* TODO: replace with your real founder story */}
@@ -33,15 +33,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24">
+      <section className="py-24">
         <div className="container-x">
           <p className="eyebrow">What we believe</p>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {values.map((v) => (
               <div key={v.t} className="card">
-                <Icon name="check" className="h-6 w-6 text-mint-600" />
-                <h3 className="mt-5 text-2xl">{v.t}</h3>
-                <p className="mt-3 text-ink/65">{v.b}</p>
+                <Icon name="check" className="h-6 w-6 text-iris" />
+                <h3 className="h-card mt-12">{v.t}</h3>
+                <p className="mt-3 text-[17px] text-muted">{v.b}</p>
               </div>
             ))}
           </div>
