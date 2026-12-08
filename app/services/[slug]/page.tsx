@@ -8,7 +8,8 @@ import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  // dental-website-design has its own dedicated page
+  return services.filter((s) => s.slug !== "dental-website-design").map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
