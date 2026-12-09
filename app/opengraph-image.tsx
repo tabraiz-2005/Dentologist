@@ -9,7 +9,7 @@ export default function OgImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#FBFBFC", color: "#0B0B0D", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 40 }}>
-          <div style={{ width: 56, height: 56, borderRadius: 16, background: "linear-gradient(135deg,#BCA9F8,#7250E0)" }} />
+          <div style={{ width: 56, height: 56, borderRadius: 16, background: "linear-gradient(135deg,#19C3F0,#3B5BFA,#7B2FF0)" }} />
           Dentologist
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="relative border-t border-ink/[0.06]">
       <div className="container-x grid gap-14 py-20 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <Logo />
+          <Logo className="h-9" />
           <p className="mt-6 max-w-xs text-[16px] leading-relaxed text-muted">
             The dental-only growth agency. Measured on booked patients, never on vanity metrics.
           </p>

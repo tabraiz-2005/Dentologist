@@ -1,1 +1,1 @@
-{ "name": "Dentologist", "short_name": "Dentologist", "start_url": "/", "display": "standalone", "background_color": "#F7F5F0", "theme_color": "#0B1B2B", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+{ "name": "Dentologist", "short_name": "Dentologist", "start_url": "/", "display": "standalone", "background_color": "#FBFBFC", "theme_color": "#EBEBED", "icons": [{ "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png" }] }

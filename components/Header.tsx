@@ -54,7 +54,7 @@ export default function Header() {
           scrolled ? "pointer-events-none -translate-y-6 opacity-0" : "opacity-100"
         }`}
       >
-        <Link href="/" className="shrink-0"><Logo /></Link>
+        <Link href="/" className="shrink-0"><Logo className="h-9 sm:h-11" /></Link>
         <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} className="text-[17px] text-ink/80 transition hover:text-ink">
@@ -75,7 +75,7 @@ export default function Header() {
         }`}
       >
         <div className="flex items-center justify-between gap-4 rounded-full bg-[#2A2A2F]/90 py-2 pl-5 pr-2 sm:pl-6 shadow-float backdrop-blur-xl">
-          <Link href="/" className="shrink-0"><Logo light /></Link>
+          <Link href="/" className="shrink-0"><Logo light className="h-7 sm:h-8" /></Link>
           <nav aria-label="Main (compact)" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
               <Link

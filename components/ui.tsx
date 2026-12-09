@@ -12,34 +12,18 @@ export function JsonLd({ data }: { data: object | object[] }) {
   );
 }
 
-/** Tooth mark built from network nodes + wordmark "Dento" / "logist". */
-export function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
+/** Brand logo. `light` = white "Dento" for dark backgrounds. */
+export function Logo({ light = false, className = "h-8 sm:h-9" }: { light?: boolean; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5" aria-label="Dentologist home">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-        <defs>
-          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#BCA9F8" />
-            <stop offset="1" stopColor="#7250E0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M9.5 6.5c-2.6 0-4.5 2.1-4.5 5.1 0 3.3 1.5 5.1 2.2 8 .7 2.6 1 4.7 2.5 4.7 1.6 0 1.7-2.7 2.6-4.9.4-1.1 1-1.7 2-1.7h3.4c1 0 1.6.6 2 1.7.9 2.2 1 4.9 2.6 4.9 1.5 0 1.8-2.1 2.5-4.7.7-2.9 2.2-4.7 2.2-8 0-3-1.9-5.1-4.5-5.1-2.2 0-3.5 1.3-6.5 1.3s-4.3-1.3-6.5-1.3Z"
-          fill="none"
-          stroke="url(#lg)"
-          strokeWidth="2"
-        />
-        <circle cx="12" cy="12.5" r="1.7" fill={light ? "#fff" : "#0B0B0D"} />
-        <circle cx="20" cy="12.5" r="1.7" fill={light ? "#fff" : "#0B0B0D"} />
-        <path d="M12 12.5 16 16.5 20 12.5" stroke={light ? "#fff" : "#0B0B0D"} strokeWidth="1.2" fill="none" />
-        <circle cx="16" cy="16.5" r="1.4" fill="#8B6CF0" />
-      </svg>
-      {!compact && (
-        <span className={`text-[21px] font-semibold tracking-[-0.04em] ${light ? "text-white" : "text-ink"}`}>
-          Dento<span className="text-iris">logist</span>
-        </span>
-      )}
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={light ? "/logo-white.png" : "/logo.png"}
+      alt="Dentologist"
+      width={1440}
+      height={357}
+      className={`w-auto select-none ${className}`}
+      draggable={false}
+    />
   );
 }
 
