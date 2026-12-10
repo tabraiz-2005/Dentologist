@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Faq from "@/components/Faq";
-import HeroScene from "@/components/HeroScene";
+import HeroVisual from "@/components/HeroVisual";
 import ImplantStory from "@/components/ImplantStory";
 import LeadForm from "@/components/LeadForm";
 import ProofPanel from "@/components/ProofPanel";
@@ -40,7 +40,7 @@ export default function Home() {
             <p className="eyebrow animate-rise">Dental-only growth agency</p>
             <h1 className="display mt-8 animate-rise text-[clamp(52px,6.3vw,112px)] [animation-delay:80ms]">
               <span className="block whitespace-nowrap">More patients.</span>
-              <span className="block whitespace-nowrap">Less guesswork.</span>
+              <span className="block whitespace-nowrap text-brand">Less guesswork.</span>
             </h1>
             <p className="mt-10 max-w-[34rem] animate-rise text-lg leading-relaxed text-muted sm:text-[21px] [animation-delay:160ms]">
               Dentologist is the growth agency built only for dental practices. We run SEO, Google Ads, websites and AI chat, and report one number first: what each booked patient cost you.
@@ -50,13 +50,9 @@ export default function Home() {
               <Link href="#how" className="btn-text">How it works <span aria-hidden="true">→</span></Link>
             </div>
           </div>
-          <HeroScene className="h-[380px] animate-rise sm:h-[520px] lg:h-[640px] [animation-delay:200ms]" />
+          <HeroVisual className="mt-6 h-[460px] animate-rise sm:h-[540px] lg:mt-0 lg:h-[600px] [animation-delay:200ms]" />
         </div>
-        <div className="container-x relative mt-4 flex justify-end pb-10">
-          <Link href="#stats" className="btn-dark hidden sm:inline-flex">
-            <Icon name="down" className="h-4 w-4" /> Scroll for more
-          </Link>
-        </div>
+        <div className="pb-16" />
       </section>
 
       {/* ---------- PRACTICE TYPES ---------- */}

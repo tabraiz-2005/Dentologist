@@ -30,6 +30,8 @@
   .card { @apply rounded-[28px] bg-mist p-8 sm:p-10; }
   .glass { @apply rounded-[28px] border border-white/60 bg-white/70 p-7 shadow-soft backdrop-blur-xl; }
   .tag { @apply inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink; }
+  .bg-brand { background-image: linear-gradient(135deg, #19C3F0 0%, #3B5BFA 55%, #7B2FF0 100%); }
+  .text-brand { @apply bg-clip-text text-transparent; background-image: linear-gradient(90deg, #19C3F0 0%, #3B5BFA 50%, #7B2FF0 100%); }
   .tag-dark { @apply inline-flex items-center rounded-full bg-white/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white/80; }
 
   .input { @apply w-full rounded-2xl border border-ink/[0.06] bg-white px-5 py-4 text-[15px] text-ink placeholder:text-ink/35 transition focus:border-iris-400 focus:outline-none focus:ring-4 focus:ring-iris-100; }

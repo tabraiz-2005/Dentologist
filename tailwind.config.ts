@@ -25,6 +25,7 @@ const config: Config = {
         frame: "#EBEBED", // outer frame
         mist: "#F3F3F5", // soft card
         muted: "#5D5D68",
+        brand: { cyan: "#19C3F0", blue: "#3B5BFA", purple: "#7B2FF0", navy: "#1B1150" },
       },
       fontFamily: {
         sans: ['"Geist Variable"', "system-ui", "sans-serif"],
@@ -40,11 +41,19 @@ const config: Config = {
         rise: { "0%": { opacity: "0", transform: "translateY(16px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },
         marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
         pulseDot: { "0%,100%": { opacity: "1" }, "50%": { opacity: ".35" } },
+        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+        draw: { "0%": { strokeDashoffset: "600" }, "100%": { strokeDashoffset: "0" } },
+        ping2: { "0%": { transform: "scale(1)", opacity: ".6" }, "100%": { transform: "scale(2.6)", opacity: "0" } },
+        pop: { "0%": { opacity: "0", transform: "translateY(10px) scale(.96)" }, "100%": { opacity: "1", transform: "none" } },
       },
       animation: {
         rise: "rise .9s cubic-bezier(.2,.7,.2,1) both",
         marquee: "marquee 45s linear infinite",
         pulseDot: "pulseDot 1.6s ease-in-out infinite",
+        float: "float 6s ease-in-out infinite",
+        draw: "draw 2.4s cubic-bezier(.6,.1,.2,1) .4s both",
+        ping2: "ping2 2.2s cubic-bezier(0,0,.2,1) infinite",
+        pop: "pop .5s cubic-bezier(.2,.7,.2,1) both",
       },
     },
   },
