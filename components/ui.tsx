@@ -20,7 +20,7 @@ export function Logo({ light = false, className = "h-8 sm:h-9" }: { light?: bool
       src={light ? "/logo-white.png" : "/logo.png"}
       alt="Dentologist"
       width={1440}
-      height={357}
+      height={375}
       className={`w-auto select-none ${className}`}
       draggable={false}
     />
