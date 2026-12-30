@@ -57,12 +57,12 @@ export function Icon({ name, className = "h-5 w-5" }: { name: string; className?
 
 export function PageHeader({ eyebrow, title, intro, children }: { eyebrow: string; title: ReactNode; intro?: string; children?: ReactNode }) {
   return (
-    <section className="relative overflow-hidden pb-16 pt-40 sm:pb-24 sm:pt-48">
+    <section className="relative overflow-hidden pb-12 pt-32 sm:pb-20 sm:pt-48">
       <Constellation density={0.00006} />
       <div className="absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-iris-200/40 blur-3xl" />
       <div className="container-x relative">
         <p className="eyebrow animate-rise">{eyebrow}</p>
-        <h1 className="display mt-8 max-w-5xl animate-rise text-[52px] sm:text-7xl lg:text-[96px] [animation-delay:80ms]">{title}</h1>
+        <h1 className="display mt-6 max-w-5xl animate-rise text-[46px] sm:mt-8 sm:text-7xl lg:text-[96px] [animation-delay:80ms]">{title}</h1>
         {intro && <p className="mt-8 max-w-2xl animate-rise text-lg leading-relaxed text-muted sm:text-xl [animation-delay:160ms]">{intro}</p>}
         {children}
       </div>

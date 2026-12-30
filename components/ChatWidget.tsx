@@ -61,7 +61,7 @@ export default function ChatWidget() {
       {!open && nudge && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-24 right-6 z-50 max-w-[15rem] animate-rise rounded-3xl rounded-br-md bg-white px-5 py-3.5 text-left text-sm text-ink shadow-soft"
+          className="fixed bottom-24 right-6 z-50 hidden max-w-[15rem] animate-rise rounded-3xl sm:block rounded-br-md bg-white px-5 py-3.5 text-left text-sm text-ink shadow-soft"
         >
           Want to see how many patients you&apos;re missing? Ask me 👋
         </button>

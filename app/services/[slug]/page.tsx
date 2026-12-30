@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import LeadForm from "@/components/LeadForm";
 import { CtaBand, Icon, JsonLd, PageHeader } from "@/components/ui";
+import { ImageBanner } from "@/components/PageMedia";
 import { getService, services } from "@/lib/services";
 import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
 
@@ -31,6 +32,7 @@ export default async function ServicePage({ params }: Props) {
           <Link href="/free-audit" className="btn-dark">Get a free {s.name.toLowerCase()} audit</Link>
           <Link href="/pricing" className="btn-text">See plans <span aria-hidden="true">→</span></Link>
         </div>
+        <ImageBanner src={`/images/services/${s.slug}.jpg`} alt={`${s.name} for dental practices`} />
       </PageHeader>
 
       <section className="container-x grid gap-14 py-24 lg:grid-cols-[1.3fr_1fr]">

@@ -1,5 +1,6 @@
 import LeadForm from "@/components/LeadForm";
 import { Icon, PageHeader } from "@/components/ui";
+import { ImageBanner } from "@/components/PageMedia";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -12,7 +13,9 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   return (
     <>
-      <PageHeader eyebrow="Contact" title="Let's talk about your practice." intro="Reach a dental growth specialist directly. We respond within one business day." />
+      <PageHeader eyebrow="Contact" title="Let's talk about your practice." intro="Reach a dental growth specialist directly. We respond within one business day.">
+        <ImageBanner src="/images/services/reputation-management.jpg" alt="A happy patient at a modern dental reception" />
+      </PageHeader>
       <section className="container-x grid gap-14 py-24 lg:grid-cols-[1fr_1.3fr]">
         <div className="space-y-5">
           {[

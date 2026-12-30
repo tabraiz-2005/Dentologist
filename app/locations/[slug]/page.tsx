@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import LeadForm from "@/components/LeadForm";
 import { CtaBand, Icon, JsonLd, PageHeader } from "@/components/ui";
+import { ImageStrip } from "@/components/PageMedia";
 import { getLocation, locations } from "@/lib/content";
 import { services } from "@/lib/services";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
@@ -42,7 +43,9 @@ export default async function LocationPage({ params }: Props) {
           },
         ]}
       />
-      <PageHeader eyebrow={`${l.city}, ${l.state} · ${l.region}`} title={<>Dental marketing for <span className="text-iris">{l.city}</span> practices.</>} intro={l.blurb} />
+      <PageHeader eyebrow={`${l.city}, ${l.state} · ${l.region}`} title={<>Dental marketing for <span className="text-iris">{l.city}</span> practices.</>} intro={l.blurb}>
+        <ImageStrip />
+      </PageHeader>
 
       <section className="container-x grid gap-14 py-24 lg:grid-cols-[1.3fr_1fr]">
         <div>

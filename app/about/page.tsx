@@ -1,4 +1,5 @@
 import { CtaBand, Icon, PageHeader } from "@/components/ui";
+import { ImageBanner } from "@/components/PageMedia";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -18,7 +19,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader eyebrow="About us" title={<>Built for dentists, <span className="text-iris">by people obsessed with growth.</span></>}
-        intro="Dentologist was founded on a simple idea: dental practices deserve a marketing partner that understands dentistry as well as it understands data." />
+        intro="Dentologist was founded on a simple idea: dental practices deserve a marketing partner that understands dentistry as well as it understands data.">
+        <ImageBanner src="/images/how-it-works-desktop.jpg" alt="A calm, modern dental treatment room" />
+      </PageHeader>
 
       <section className="container-x grid gap-16 py-24 lg:grid-cols-2">
         <div>

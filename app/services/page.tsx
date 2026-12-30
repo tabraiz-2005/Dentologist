@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, Icon, PageHeader } from "@/components/ui";
+import { ImageStrip } from "@/components/PageMedia";
 import { services } from "@/lib/services";
 import { pageMeta } from "@/lib/seo";
 
@@ -15,7 +16,9 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader eyebrow="Services" title={<>Everything a practice needs to <span className="text-iris">fill the schedule.</span></>}
-        intro="Pick one channel or let us run the whole system. Every service is built specifically for dental practices and measured on booked patients." />
+        intro="Pick one channel or let us run the whole system. Every service is built specifically for dental practices and measured on booked patients.">
+        <ImageStrip />
+      </PageHeader>
       <section className="container-x py-24">
         <div className="grid gap-6 lg:grid-cols-2">
           {services.map((s) => (

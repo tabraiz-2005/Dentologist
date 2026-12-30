@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CtaBand, Icon, PageHeader } from "@/components/ui";
+import { ImageStrip } from "@/components/PageMedia";
 import { locations } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
@@ -14,7 +15,9 @@ export default function LocationsPage() {
   return (
     <>
       <PageHeader eyebrow="Markets we serve" title={<>Rooted in Silicon Valley. <span className="text-iris">Growing practices nationwide.</span></>}
-        intro="We offer one-practice-per-area exclusivity, so availability varies by market. Check yours below." />
+        intro="We offer one-practice-per-area exclusivity, so availability varies by market. Check yours below.">
+        <ImageStrip />
+      </PageHeader>
       <section className="container-x py-24">
         <div className="space-y-12">
           {regions.map((r) => (
