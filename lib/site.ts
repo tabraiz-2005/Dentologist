@@ -5,9 +5,10 @@ export const site = {
   tagline: "Growth marketing built only for dental practices",
   description:
     "Dentologist is a dental-only digital marketing agency. We help US dental practices win more high-value patients with dental SEO, Google Ads, high-converting websites, reputation management and AI patient chat.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  email: "growth@dentologist.com", // TODO: replace with your real inbox
-  phone: "+1 (408) 555-0142", // TODO: replace with your real number (555 numbers are placeholders)
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.dentologist.us",
+  domain: "www.dentologist.us",
+  email: "growth@dentologist.us", // make sure this inbox exists on your domain
+  phone: "+1 (510) 500-6603",
   address: {
     locality: "San Jose",
     region: "CA",

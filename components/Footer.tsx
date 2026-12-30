@@ -15,6 +15,7 @@ export default function Footer() {
           </p>
           <a href={`mailto:${site.email}`} className="mt-8 block font-mono text-sm text-ink hover:text-iris">{site.email}</a>
           <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="mt-1 block font-mono text-sm text-ink/60 hover:text-iris">{site.phone}</a>
+          <a href={`https://${site.domain}`} className="mt-1 block font-mono text-sm text-ink/60 hover:text-iris">{site.domain}</a>
         </div>
         <FooterCol title="Services" links={services.map((s) => ({ label: s.name, href: `/services/${s.slug}` }))} />
         <FooterCol title="Markets" links={locations.slice(0, 6).map((l) => ({ label: `${l.city}, ${l.state}`, href: `/locations/${l.slug}` }))} />
@@ -31,13 +32,8 @@ export default function Footer() {
           ]}
         />
       </div>
-      <div className="container-x">
-        <p className="select-none pb-6 text-center text-[19vw] font-light leading-[0.8] tracking-[-0.08em] text-ink/[0.045] lg:text-[16rem]" aria-hidden="true">
-          Dentologist
-        </p>
-      </div>
       <div className="border-t border-ink/[0.06]">
-        <div className="container-x flex flex-col justify-between gap-3 py-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/50 sm:flex-row">
+        <div className="container-x flex flex-col justify-between gap-3 pb-28 pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/50 sm:flex-row sm:pb-6 sm:pr-24">
           <p>© {new Date().getFullYear()} {site.legalName}</p>
           <p>Dental-only · All 50 states · Silicon Valley</p>
         </div>

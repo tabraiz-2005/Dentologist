@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, Icon, PageHeader } from "@/components/ui";
 import { services } from "@/lib/services";
@@ -19,6 +20,9 @@ export default function ServicesPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           {services.map((s) => (
             <article key={s.slug} className="card flex flex-col" data-reveal>
+              <div className="relative -mx-4 -mt-4 mb-8 aspect-[16/9] overflow-hidden rounded-[22px] bg-white sm:-mx-6 sm:-mt-6">
+                <Image src={`/images/services/${s.slug}.jpg`} alt={`${s.name} for dental practices`} fill sizes="(min-width: 1024px) 600px, 92vw" className="object-cover" />
+              </div>
               <div className="flex items-center gap-4">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-ink"><Icon name={s.icon} className="h-6 w-6" /></span>
                 <h2 className="h-card">{s.name}</h2>

@@ -18,6 +18,7 @@ export default function ContactPage() {
           {[
             { icon: "phone", label: "Call us", value: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, "")}` },
             { icon: "send", label: "Email", value: site.email, href: `mailto:${site.email}` },
+            { icon: "external", label: "Website", value: site.domain, href: `https://${site.domain}` },
             { icon: "pin", label: "Headquarters", value: `${site.address.locality}, ${site.address.region} · Serving all 50 states` },
           ].map((c) => (
             <div key={c.label} className="card flex items-center gap-5 !p-7">

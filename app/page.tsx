@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Faq from "@/components/Faq";
-import HeroVisual from "@/components/HeroVisual";
-import ImplantStory from "@/components/ImplantStory";
+import HeroImage from "@/components/HeroImage";
+import Image from "next/image";
+import HowItWorks from "@/components/HowItWorks";
 import LeadForm from "@/components/LeadForm";
 import ProofPanel from "@/components/ProofPanel";
 import RoiCalculator from "@/components/RoiCalculator";
@@ -38,9 +39,9 @@ export default function Home() {
         <div className="container-x relative grid items-center gap-6 lg:grid-cols-[1.15fr_1fr]">
           <div className="relative z-10">
             <p className="eyebrow animate-rise">Dental-only growth agency</p>
-            <h1 className="display mt-8 animate-rise text-[clamp(52px,6.3vw,112px)] [animation-delay:80ms]">
+            <h1 className="display mt-8 animate-rise text-[min(12.5vw,112px)] lg:text-[clamp(52px,6.3vw,112px)] [animation-delay:80ms]">
               <span className="block whitespace-nowrap">More patients.</span>
-              <span className="block whitespace-nowrap text-brand">Less guesswork.</span>
+              <span className="-mb-[0.14em] block whitespace-nowrap pb-[0.14em] text-brand">Less guesswork.</span>
             </h1>
             <p className="mt-10 max-w-[34rem] animate-rise text-lg leading-relaxed text-muted sm:text-[21px] [animation-delay:160ms]">
               Dentologist is the growth agency built only for dental practices. We run SEO, Google Ads, websites and AI chat, and report one number first: what each booked patient cost you.
@@ -50,7 +51,7 @@ export default function Home() {
               <Link href="#how" className="btn-text">How it works <span aria-hidden="true">→</span></Link>
             </div>
           </div>
-          <HeroVisual className="mt-6 h-[460px] animate-rise sm:h-[540px] lg:mt-0 lg:h-[600px] [animation-delay:200ms]" />
+          <HeroImage className="mx-auto mt-10 w-full max-w-[560px] animate-rise lg:mt-0 [animation-delay:200ms]" />
         </div>
         <div className="pb-16" />
       </section>
@@ -80,8 +81,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- 3D IMPLANT STORY ---------- */}
-      <ImplantStory />
+      {/* ---------- HOW IT WORKS ---------- */}
+      <HowItWorks />
 
       {/* ---------- SERVICES ---------- */}
       <section id="services" className="container-x scroll-mt-28 py-24 sm:py-32">
@@ -94,18 +95,27 @@ export default function Home() {
         </div>
         <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
-            <Link key={s.slug} href={`/services/${s.slug}`} className="group card flex min-h-[22rem] flex-col transition duration-300 hover:bg-white hover:shadow-soft" data-reveal>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-sm text-iris">{String(i + 1).padStart(2, "0")}</span>
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition group-hover:bg-ink group-hover:text-white">
-                  <Icon name={s.icon} className="h-5 w-5" />
+            <Link key={s.slug} href={`/services/${s.slug}`} className="group flex flex-col overflow-hidden rounded-[28px] bg-mist p-3 transition duration-300 hover:bg-white hover:shadow-soft" data-reveal>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-white">
+                <Image
+                  src={`/images/services/${s.slug}.jpg`}
+                  alt={`${s.name} for dental practices`}
+                  fill
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 46vw, 92vw"
+                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 font-mono text-[11px] text-iris backdrop-blur">{String(i + 1).padStart(2, "0")}</span>
+                <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink backdrop-blur transition group-hover:bg-ink group-hover:text-white">
+                  <Icon name={s.icon} className="h-[18px] w-[18px]" />
                 </span>
               </div>
-              <h3 className="h-card mt-auto pt-16">{s.name}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted">{s.short}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.12em] text-ink/70 transition group-hover:gap-3 group-hover:text-iris">
-                Explore <Icon name="arrow" className="h-3.5 w-3.5" />
-              </span>
+              <div className="flex flex-1 flex-col px-4 pb-4 pt-6 sm:px-5">
+                <h3 className="h-card">{s.name}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-muted">{s.short}</p>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[12px] uppercase tracking-[0.12em] text-ink/70 transition group-hover:gap-3 group-hover:text-iris">
+                  Explore <Icon name="arrow" className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </Link>
           ))}
         </div>
